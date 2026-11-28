@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="6" />
+	<Project>
+		<Option title="DOSPROJECT" />
+		<Option pch_mode="2" />
+		<Option compiler="gcc" />
+		<Build>
+			<Target title="Debug">
+				<Option output="bin/Debug/DOSPROJECT" prefix_auto="1" extension_auto="1" />
+				<Option object_output="obj/Debug/" />
+				<Option type="1" />
+				<Option compiler="gcc" />
+				<Linker>
+					<Add library="advapi32" />
+					<Add library="user32" />
+				</Linker>
+				<Compiler>
+					<Add option="-g" />
+				</Compiler>
+			</Target>
+			<Target title="Release">
+				<Option output="bin/Release/DOSPROJECT" prefix_auto="1" extension_auto="1" />
+				<Option object_output="obj/Release/" />
+				<Option type="1" />
+				<Option compiler="gcc" />
+				<Compiler>
+					<Add option="-O2" />
+				</Compiler>
+				<Linker>
+					<Add option="-s" />
+					<Add library="advapi32" />
+					<Add library="user32" />
+				</Linker>
+			</Target>
+		</Build>
+		<Compiler>
+			<Add option="-Wall" />
+		</Compiler>
+		<Unit filename="include/funcoes_diretorio.h" />
+		<Unit filename="include/geren_mem.h" />
+		<Unit filename="include/jogos.h" />
+		<Unit filename="include/escalonamento.h" />
+		<Unit filename="include/funcgraficas.h" />
+		<Unit filename="include/indice_arquivos.h" />
+		<Unit filename="include/miniso_architecture.h" />
+		<Unit filename="include/miniso_vfs.h" />
+		<Unit filename="include/programas.h" />
+		<Unit filename="include/rv16cm_simulator.h" />
+		<Unit filename="include/system.h" />
+		<Unit filename="include/verificainstall.h" />
+		<Unit filename="src/funcoes_diretorio.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="src/escalonamento.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="src/escalonamento.S">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="src/fungraficas.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="src/geren_mem.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="src/indice_arquivos.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="src/jogos.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="src/miniso_architecture.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="src/miniso_vfs.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="src/programas.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="src/rv16cm_simulator.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="src/system.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="src/system_boot.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="src/verificainstall.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Extensions>
+			<lib_finder disable_auto="1" />
+		</Extensions>
+	</Project>
+</CodeBlocks_project_file>
