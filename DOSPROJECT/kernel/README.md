@@ -36,6 +36,43 @@ paginacao. `rv16cm` executa no kernel o simulador C com a imagem
 64 KiB no diretorio atual do MiniSOFS (`rv16cm arquivo.mif`), limitando a
 execucao a 20 buscas.
 
+## Roteiro didatico de arquitetura
+
+O projeto [Retro-95](https://github.com/LetMePlaySong/Retro-95) serve como
+referencia de estudo para pensar em camadas de um sistema operacional: boot,
+kernel, interrupcoes, drivers, interface e aplicativos. Este projeto usa essa
+organizacao como inspiracao didatica; o codigo e a implementacao do MiniSO sao
+proprios, e o Retro-95 nao e dependencia de compilacao.
+
+No MiniSO, siga o caminho de uma entrada para entender as camadas:
+
+1. `boot.S` recebe o controle do GRUB e prepara a entrada no kernel.
+2. `interrupts.S` e `kernel.c` conectam interrupcoes de hardware e servicos.
+3. `physical_memory.c` e `paging.c` gerenciam paginas fisicas e espacos de
+   endereco.
+4. `gui_platform.c` e `storage.c` fornecem acesso a framebuffer, teclado,
+   mouse e disco.
+5. `miniso_gui.c` implementa a interface. `user_apps.c` e os exemplos ELF em
+   `apps/` sao experimentos separados, opcionais e nao necessarios para a GUI.
+
+A GUI pode ser desenvolvida e avaliada visualmente sem depender do sistema de
+arquivos MiniSOFS ou da execucao de processos ELF. Esses subsistemas permanecem
+no codigo como experimentos independentes; amplia-los ou migrar os jogos para
+processos de usuario nao faz parte do objetivo atual da interface.
+
+Para estudar uma base inspirada no MS-DOS historico, existe tambem o alvo
+experimental separado [dos16/README.md](./dos16/README.md). Ele inicia em
+real mode e demonstra um subconjunto proprio da interface `INT 21h`. O
+repositorio [microsoft/MS-DOS](https://github.com/microsoft/MS-DOS) arquiva
+fontes das versoes 1.25, 2.0 e 4.0 sob MIT, segundo seu README. O MiniSO usa
+essa referencia para estudo, mas nao incorpora o codigo-fonte da Microsoft.
+O DOS16 agora grava em FAT12, suporta comandos de arquivo, subdiretorios
+multicluster, scripts `.BAT`, `AUTOEXEC.BAT`, redirecionamento, programas
+`.COM` e um subconjunto de `.EXE` MZ. A biblioteca estatica `LibsC` oferece
+`malloc`, `calloc` e `free` para programas C `.COM`. Esse alvo continua
+experimental e separado do kernel i386 e da GUI; nao existe ainda uma camada
+de compatibilidade DOS integrada a interface grafica.
+
 ## Compilar e executar
 
 Em Debian/Ubuntu WSL, instale as ferramentas de compilacao e criacao da ISO:
